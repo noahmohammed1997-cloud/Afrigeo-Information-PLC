@@ -1,0 +1,235 @@
+:root {
+  --color-primary: #0f2c4c;      
+  --color-primary-light: #1e4673;
+  --color-accent: #0d9488;        
+  --color-highlight: #f59e0b;     
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-border: #e2e8f0;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.65;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1, h2 {
+  color: var(--color-primary);
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  text-decoration: none;
+  color: var(--color-accent);
+  transition: all 0.2s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #163e68 100%);
+  color: #ffffff;
+  padding-bottom: 4.5rem;
+}
+
+header > h2 {
+  color: #ffffff;
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 1.5rem 5% 0.75rem;
+  margin-bottom: 0;
+  letter-spacing: 0.5px;
+}
+
+header nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 0.75rem 5% 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+header nav a {
+  color: #e2e8f0;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+header nav a:hover {
+  color: var(--color-highlight);
+}
+
+header > section {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3.5rem 5% 0;
+  text-align: center;
+}
+
+header > section h1 {
+  color: #ffffff;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+header > section p {
+  color: #cbd5e1;
+  font-size: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+header > section a {
+  display: inline-block;
+  background-color: var(--color-highlight);
+  color: var(--color-primary);
+  font-weight: 700;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-sm);
+}
+
+header > section a:hover {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+main > section {
+  padding: 4rem 10%;
+}
+
+main > section h2 {
+  font-size: 1.85rem;
+  margin-bottom: 1rem;
+}
+
+main > section > a, main > section > p > a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+main > section > a:hover, main > section > p > a:hover {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+main > section:nth-of-type(1) {
+  background-color: var(--color-surface);
+  max-width: 100%;
+}
+
+main > section:nth-of-type(1) p {
+  max-width: 780px;
+}
+
+main > section:nth-of-type(2) {
+  background-color: #f1f5f9;
+}
+
+main > section:nth-of-type(2) ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+
+main > section:nth-of-type(2) li {
+  background-color: var(--color-surface);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-accent);
+  box-shadow: 0 2px 8px rgba(15, 44, 76, 0.06);
+  font-weight: 600;
+  color: var(--color-primary);
+  transition: transform 0.2s ease;
+}
+
+main > section:nth-of-type(2) li:hover {
+  transform: translateY(-3px);
+}
+
+main > section:nth-of-type(3) {
+  background-color: var(--color-surface);
+}
+
+main > section:nth-of-type(3) img {
+  margin: 1.5rem 0;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 6px 20px rgba(15, 44, 76, 0.12);
+}
+
+main > section:nth-of-type(4) {
+  background-color: var(--color-accent);
+  text-align: center;
+}
+
+main > section:nth-of-type(4) h2,
+main > section:nth-of-type(4) p {
+  color: #ffffff;
+}
+
+main > section:nth-of-type(4) > a {
+  background-color: var(--color-highlight);
+  border-color: var(--color-highlight);
+  color: var(--color-primary);
+}
+
+main > section:nth-of-type(4) > a:hover {
+  background-color: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+footer {
+  background-color: var(--color-primary);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 2rem 5%;
+  font-size: 0.9rem;
+}
+
+footer p {
+  color: #cbd5e1;
+  margin-bottom: 0.4rem;
+}
+
+footer a {
+  color: var(--color-highlight);
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
