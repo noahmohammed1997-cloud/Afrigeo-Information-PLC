@@ -1,0 +1,326 @@
+@import url("./styles.css");
+
+*, *::before, *::after { 
+    box-sizing: border-box; 
+}
+
+@keyframes contactCardEnter {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to   { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+header { 
+    padding-bottom: 0; 
+    margin-bottom: 0; 
+}
+
+header h2 {
+  color: #fff;
+  margin: 0;
+  padding: 1rem;
+  text-align: left;
+}
+
+header + section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 2rem 1rem 2.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, #0f2c4c, #163a63);
+  animation: contactCardEnter 0.6s ease both;
+}
+
+header + section h1 {
+  margin: 0 0 0.75rem;
+  color: #fff;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+header + section p {
+  max-width: 62ch;
+  margin: 0 auto;
+  color: #dbe7f3;
+  line-height: 1.6;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+main > section, main > div {
+   width: 100%;
+  margin: 0;
+  padding: 1.35rem;
+  text-align: left;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-accent);
+  box-shadow: 0 2px 14px rgba(15, 44, 76, 0.09);
+  animation: contactCardEnter 0.6s ease 0.1s both;
+}
+
+main h2, main h3 {
+  color: var(--color-primary);
+  text-align: left;
+  margin: 0 0 0.75rem;
+}
+
+main h3 { 
+    margin-top: 1.5rem; 
+}
+
+main ul {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+main li {
+  padding: 0.85rem 1rem;
+  background: #f1f5f9;
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  line-height: 1.5;
+  text-align: left;
+}
+
+main li strong { 
+    color: var(--color-primary); 
+}
+
+.contact-item {
+  margin: 0 0 0.5rem;
+  text-align: left;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.contact-item a { 
+    color: var(--color-accent); 
+}
+
+form { 
+    margin: 0; 
+    max-width: none; 
+    width: 100%; 
+}
+
+form br { 
+    display: none; 
+}
+
+form > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+}
+
+textarea { 
+    min-height: 120px; 
+    resize: vertical; 
+}
+
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--color-highlight);
+  outline-offset: 2px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: #0f2c4c;
+  background: var(--color-highlight);
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background: #d97706;
+  transform: translateY(-2px);
+}
+
+form > div:last-child { 
+    display: none; 
+}
+
+.faq-section {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+  text-align: left;
+}
+
+.faq-section h2 {
+  margin: 0 0 1.25rem;
+  text-align: center;
+  color: var(--color-primary);
+}
+
+.faq-section dl {
+  margin: 0 0 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--color-surface);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 10px rgba(15, 44, 76, 0.07);
+}
+
+.faq-section dt { 
+    font-weight: 700; 
+    color: var(--color-primary); 
+}
+
+.faq-section dd {
+  margin: 0.5rem 0 0;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+@media (min-width: 48rem) {
+  main > section, main > div { 
+    padding: 2rem; 
+}
+
+  form > div:first-child { 
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+}
+
+  form > div:first-child > div:nth-of-type(4),
+  form > div:first-child > div:nth-of-type(7) { grid-column: 1 / -1; }
+}
+
+@media (min-width: 64rem) {
+  header + section { padding: 3rem 2rem 3.5rem; }
+
+  main {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding: 3rem 2rem;
+    gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header + section,
+  main > section,
+  main > div { animation: none; }
+
+  button[type="submit"] { transition: none; }
+}
+
+@keyframes headerSweep {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes barSweep {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes ctaPulse {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); 
+}
+  50%      { 
+    
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+}
+
+header + section { 
+    animation: none; 
+}
+header + section h1 { 
+    animation: headerSweep 0.7s ease both; 
+}
+header + section p  { 
+    animation: headerSweep 0.7s ease 0.15s both; 
+}
+
+main > section, main > div, .faq-section dl {
+  animation: contactCardEnter 0.6s ease backwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+main > div { animation-delay: 0.15s; }
+.faq-section dl:nth-of-type(1) { 
+    animation-delay: 0.25s; 
+}
+.faq-section dl:nth-of-type(2) { 
+    animation-delay: 0.35s; 
+}
+.faq-section dl:nth-of-type(3) { 
+    animation-delay: 0.45s; 
+}
+
+main > section:hover, main > div:hover, .faq-section dl:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(15, 44, 76, 0.14);
+}
+
+main li { transition: transform 0.22s ease, background-color 0.22s ease; }
+main li:hover { transform: translateX(6px); background: #e6f4f1; }
+
+.faq-section h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 3px;
+  margin: 0.6rem auto 0;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-highlight));
+  animation: barSweep 0.8s ease 0.2s both;
+}
+
+button[type="submit"] { 
+    animation: ctaPulse 2.4s ease-in-out infinite; 
+}
+button[type="submit"]:hover { 
+    animation: none; 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header + section h1, header + section p,
+  main > section, main > div, .faq-section dl,
+  .faq-section h2::after, button[type="submit"] { 
+        animation: none; 
+    }
+  main > section, main > div, .faq-section dl, main li { 
+        transition: none; 
+    }
+}
