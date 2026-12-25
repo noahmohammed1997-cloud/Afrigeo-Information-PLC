@@ -1,0 +1,335 @@
+/* =========================================
+   AfriGeo Information PLC - Projects Page
+   Consistent Card Layout, Animations & Responsive CSS
+   Imports shared tokens, header, nav & footer
+   ========================================= */
+@import url("./styles.css");
+
+/* Keyframe Animations */
+@keyframes projectCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes headerSweep {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ctaPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+  }
+}
+
+/* Mobile-First Base (320px+) */
+header {
+  padding-bottom: 2.5rem;
+}
+
+header > section {
+  padding-top: 2rem;
+  animation: headerSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+header > section p {
+  margin-bottom: 0;
+}
+
+main {
+  padding: 2rem 1rem;
+}
+
+/* Normalize ALL project cards (overrides styles.css nth-of-type leaks) */
+main > section,
+main > section:nth-of-type(1),
+main > section:nth-of-type(2),
+main > section:nth-of-type(3),
+main > section:nth-of-type(4),
+main > section:nth-of-type(5),
+main > section:nth-of-type(6),
+main > section:nth-of-type(7) {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  max-width: 100%;
+  background-color: var(--color-surface);
+  padding: 1.35rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-accent);
+  box-shadow: 0 2px 10px rgba(15, 44, 76, 0.06);
+  animation: projectCardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease;
+}
+
+/* Staggered Entrance Delays */
+main > section:nth-of-type(1) { animation-delay: 0.06s; }
+main > section:nth-of-type(2) { animation-delay: 0.12s; }
+main > section:nth-of-type(3) { animation-delay: 0.18s; }
+main > section:nth-of-type(4) { animation-delay: 0.24s; }
+main > section:nth-of-type(5) { animation-delay: 0.30s; }
+main > section:nth-of-type(6) { animation-delay: 0.36s; }
+main > section:nth-of-type(7) { animation-delay: 0.42s; }
+
+/* Animated Left Accent Rail on Hover */
+main > section::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--color-highlight), var(--color-accent));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s ease;
+}
+
+main > section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(15, 44, 76, 0.11);
+}
+
+main > section:hover::before {
+  transform: scaleY(1);
+}
+
+main > section h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  color: var(--color-primary);
+  text-align: left;
+  margin-bottom: 0.6rem;
+}
+
+main > section h3 {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: var(--color-accent);
+  text-align: left;
+  margin: 1.15rem 0 0.5rem;
+}
+
+main > section p {
+  max-width: 72ch;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+  color: var(--color-text);
+}
+
+/* Activity Chips: balanced flex-wrap so odd counts (like 5) never strand */
+main > section ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.85rem 0 0.5rem;
+}
+
+main > section ul li {
+  flex: 1 1 13.5rem;
+  background-color: #f1f5f9;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid transparent;
+  color: var(--color-primary);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  transition: transform 0.22s ease,
+              background-color 0.22s ease,
+              border-left-color 0.22s ease;
+}
+
+main > section ul li:hover {
+  transform: translateY(-2px);
+  background-color: #e6f4f1;
+  border-left-color: var(--color-accent);
+}
+
+/* Project Images */
+main > section img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 1.1rem 0;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 14px rgba(15, 44, 76, 0.1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease;
+}
+
+main > section:hover img {
+  transform: scale(1.015);
+  box-shadow: 0 10px 22px rgba(15, 44, 76, 0.15);
+}
+
+/* CTA Section (Section 6) */
+main > section:nth-of-type(6) {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #0f766e 100%);
+  border-left: none;
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+}
+
+main > section:nth-of-type(6)::before {
+  display: none;
+}
+
+main > section:nth-of-type(6) h2,
+main > section:nth-of-type(6) p {
+  color: #ffffff;
+  text-align: center;
+  margin-inline: auto;
+}
+
+main > section:nth-of-type(6) > a {
+  display: inline-block;
+  background-color: var(--color-highlight);
+  border-color: var(--color-highlight);
+  color: var(--color-primary);
+  animation: ctaPulse 2.4s ease-in-out infinite;
+}
+
+main > section:nth-of-type(6) > a:hover {
+  background-color: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+  transform: translateY(-2px);
+  animation: none;
+}
+
+main > section:nth-of-type(6) br {
+  display: none;
+}
+
+/* Project Summary Table (Section 7) */
+main > section:last-of-type {
+  overflow-x: auto;
+  border-left: 4px solid var(--color-primary);
+}
+
+main > section:last-of-type::before {
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  min-width: 560px;
+}
+
+thead {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+th,
+td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #e6f4f1;
+}
+
+/* Tablet (>= 768px / 48rem) */
+@media (min-width: 48rem) {
+  header {
+    padding-bottom: 3rem;
+  }
+
+  header > section {
+    padding-top: 2.5rem;
+  }
+
+  main {
+    padding: 3rem 6%;
+  }
+
+  main > section,
+  main > section:nth-of-type(1),
+  main > section:nth-of-type(2),
+  main > section:nth-of-type(3),
+  main > section:nth-of-type(4),
+  main > section:nth-of-type(5),
+  main > section:nth-of-type(7) {
+    padding: 2rem;
+    margin-bottom: 1.75rem;
+  }
+
+  main > section:nth-of-type(6) {
+    padding: 3.25rem 2rem;
+  }
+
+  main > section:nth-of-type(6) > a {
+    margin: 0.5rem 0.5rem 0;
+  }
+}
+
+/* Desktop (>= 1024px / 64rem) */
+@media (min-width: 64rem) {
+  header {
+    padding-bottom: 3.25rem;
+  }
+
+  main {
+    padding: 4rem 10%;
+  }
+
+  main > section,
+  main > section:nth-of-type(1),
+  main > section:nth-of-type(2),
+  main > section:nth-of-type(3),
+  main > section:nth-of-type(4),
+  main > section:nth-of-type(5),
+  main > section:nth-of-type(7) {
+    padding: 2.25rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* Wide Desktop (>= 1200px / 75rem) */
+@media (min-width: 75rem) {
+  main > section {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header > section,
+  main > section,
+  main > section:nth-of-type(6) > a {
+    animation: none;
+  }
+
+  main > section,
+  main > section::before,
+  main > section ul li,
+  main > section img,
+  tbody tr {
+    transition: none;
+  }
+}
